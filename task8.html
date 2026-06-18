@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>OTP Verification</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Segoe UI',sans-serif;
+}
+
+body{
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:linear-gradient(-45deg,#ff6b6b,#6c5ce7,#00cec9,#fdcb6e);
+    background-size:400% 400%;
+    animation:gradientBG 8s ease infinite;
+}
+
+@keyframes gradientBG{
+    0%{background-position:0% 50%;}
+    50%{background-position:100% 50%;}
+    100%{background-position:0% 50%;}
+}
+
+.otp-container{
+    width:400px;
+    padding:35px;
+    background:rgba(255,255,255,0.15);
+    backdrop-filter:blur(12px);
+    border-radius:20px;
+    text-align:center;
+    box-shadow:0 8px 25px rgba(0,0,0,0.2);
+}
+
+.otp-container h2{
+    color:white;
+    margin-bottom:10px;
+}
+
+.otp-container p{
+    color:white;
+    margin-bottom:25px;
+}
+
+.otp-box{
+    display:flex;
+    justify-content:center;
+    gap:10px;
+    margin-bottom:20px;
+}
+
+.otp-box input{
+    width:55px;
+    height:55px;
+    text-align:center;
+    font-size:22px;
+    border:none;
+    border-radius:10px;
+    outline:none;
+}
+
+button{
+    width:100%;
+    padding:12px;
+    border:none;
+    border-radius:8px;
+    background:white;
+    color:#6c5ce7;
+    font-size:16px;
+    font-weight:bold;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+button:hover{
+    transform:scale(1.05);
+}
+
+.message{
+    margin-top:15px;
+    color:white;
+    font-weight:bold;
+}
+
+.resend{
+    margin-top:20px;
+}
+
+.resend a{
+    color:white;
+    text-decoration:none;
+}
+
+.resend a:hover{
+    text-decoration:underline;
+}
+
+@media(max-width:450px){
+
+    .otp-container{
+        width:90%;
+    }
+
+    .otp-box input{
+        width:45px;
+        height:45px;
+    }
+}
+</style>
+</head>
+<body>
+
+<div class="otp-container">
+
+    <h2>🔐 OTP Verification</h2>
+
+    <p>Enter the 6-digit OTP sent to your email/mobile.</p>
+
+    <div class="otp-box">
+        <input type="text" maxlength="1" class="otp">
+        <input type="text" maxlength="1" class="otp">
+        <input type="text" maxlength="1" class="otp">
+        <input type="text" maxlength="1" class="otp">
+        <input type="text" maxlength="1" class="otp">
+        <input type="text" maxlength="1" class="otp">
+    </div>
+
+    <button onclick="verifyOTP()">
+        Verify OTP
+    </button>
+
+    <div class="message" id="message"></div>
+
+    <div class="resend">
+        <a href="#" onclick="resendOTP()">Resend OTP</a>
+    </div>
+
+</div>
+
+<script>
+
+const otpInputs = document.querySelectorAll(".otp");
+
+otpInputs.forEach((input,index)=>{
+
+    input.addEventListener("input",()=>{
+
+        if(input.value.length === 1 &&
+           index < otpInputs.length - 1){
+
+            otpInputs[index + 1].focus();
+        }
+    });
+});
+
+function verifyOTP(){
+
+    let otp = "";
+
+    otpInputs.forEach(input=>{
+        otp += input.value;
+    });
+
+    if(otp.length !== 6){
+        document.getElementById("message").innerHTML =
+        "❌ Please enter all 6 digits";
+        return;
+    }
+
+    document.getElementById("message").innerHTML =
+    "✅ OTP Verified Successfully!";
+}
+
+function resendOTP(){
+
+    document.getElementById("message").innerHTML =
+    "📩 New OTP Sent Successfully!";
+}
+
+</script>
+
+</body>
+</html>
